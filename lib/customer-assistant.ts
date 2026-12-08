@@ -33,6 +33,8 @@ const HANDOFF_PATTERNS = [
   /entscheiden|empfehlen.*(police|tarif)|individuell|mein fall/i,
 ]
 
+const SPECIFIC_CATALOG_PATTERN = /\b(?:tarif|produkt|police)\s+[a-z][a-z0-9_-]{2,}/i
+
 function normalize(value: string) {
   return value.toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
 }
@@ -98,7 +100,10 @@ export function buildApprovedContext(question: string, locale: Locale): Approved
     }
   }
 
-  const matches = findApprovedContent(question, locale)
+  const candidateMatches = findApprovedContent(question, locale)
+  const matches = SPECIFIC_CATALOG_PATTERN.test(question) && (candidateMatches[0]?.score ?? 0) < 3
+    ? []
+    : candidateMatches
   return {
     matches,
     answerMode: matches.length ? "GROUNDED_CONTENT" : "NO_APPROVED_CONTENT",

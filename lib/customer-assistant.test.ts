@@ -22,6 +22,13 @@ describe("customer assistant safety contract", () => {
     expect(context.answerMode).toBe("NO_APPROVED_CONTENT")
   })
 
+  it("does not use an unrelated guide for an unknown product request", () => {
+    const context = buildApprovedContext("Welche Leistungen enthält das Produkt XYZ-UNBEKANNT-999?", "de")
+
+    expect(context.matches).toHaveLength(0)
+    expect(context.answerMode).toBe("NO_APPROVED_CONTENT")
+  })
+
   it("hands personal, legal, medical and tax questions to a human", () => {
     expect(classifyAssistantQuestion("Welche Police soll ich für meinen Schaden wählen?")).toBe("HUMAN_HANDOFF")
     expect(classifyAssistantQuestion("Kann ich gegen diesen Bescheid rechtlich vorgehen?")).toBe("HUMAN_HANDOFF")
