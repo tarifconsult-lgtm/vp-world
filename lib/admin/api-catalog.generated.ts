@@ -123,4 +123,5 @@ export const API_ROUTES: readonly ApiRoute[] = [
   { path: "/api/vollmacht/documents/[id]/sign", methods: ["POST"], summary: "" },
   { path: "/api/vollmacht/documents/[id]/wet-ink", methods: ["POST"], summary: "Stores a printed-and-signed copy as the signed PDF." },
   { path: "/api/vollmacht/templates", methods: ["GET"], summary: "" },
+  { path: "/api/vp-verse", methods: ["POST"], summary: "" },
 ]
