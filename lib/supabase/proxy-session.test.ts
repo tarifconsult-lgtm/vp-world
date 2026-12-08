@@ -1,9 +1,13 @@
-import { describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { NextRequest } from "next/server"
+
+const { hasSupabaseConfigMock } = vi.hoisted(() => ({
+  hasSupabaseConfigMock: vi.fn(() => true),
+}))
 
 vi.mock("./config", () => ({
   getSupabaseConfig: () => ({ url: "https://project.supabase.co", key: "publishable-key" }),
-  hasSupabaseConfig: () => true,
+  hasSupabaseConfig: hasSupabaseConfigMock,
   missingConfigurationMessage: "",
 }))
 
@@ -26,6 +30,19 @@ vi.mock("@supabase/ssr", () => ({
 import { updateSession } from "./proxy"
 
 describe("updateSession redirects keep a refreshed session", () => {
+  beforeEach(() => {
+    hasSupabaseConfigMock.mockReturnValue(true)
+  })
+
+  it("allows the public customer assistant API without Supabase configuration", async () => {
+    hasSupabaseConfigMock.mockReturnValue(false)
+
+    const response = await updateSession(new NextRequest("https://horizon.test/api/customer-assistant"))
+
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe("")
+  })
+
   it("on the redirect to the login page", async () => {
     currentUser = null
     const response = await updateSession(new NextRequest("https://horizon.test/de/dashboard?section=documents"))

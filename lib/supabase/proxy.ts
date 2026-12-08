@@ -22,7 +22,7 @@ export async function updateSession(request: NextRequest) {
 
   if (!hasSupabaseConfig()) {
     const pathname = request.nextUrl.pathname
-    const isPublicApi = pathname === "/api/health"
+    const isPublicApi = pathname === "/api/health" || pathname === "/api/customer-assistant"
     const isPublicPage = !isProtectedAppPath(pathname) && !pathname.startsWith("/api")
     if (isPublicApi || isPublicPage) return supabaseResponse
     console.error(`[supabase-config] ${missingConfigurationMessage}`)
