@@ -19,6 +19,7 @@ const publicPaths = [
   "/vp-verse",
   "/vollmacht",
   "/pricing",
+  "/customer-assistant",
   "/contact",
   "/anfrage",
   "/zayavka",
